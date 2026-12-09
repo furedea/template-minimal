@@ -17,29 +17,24 @@ defaults:
     shell: bash
 
 jobs:
-  nix-lint:
-    uses: furedea/reusable-workflows/.github/workflows/nix-lint.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
-    permissions:
-      contents: read
-
-  gha-lint:
-    uses: furedea/reusable-workflows/.github/workflows/gha-lint.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
+  gha-audit:
+    uses: furedea/reusable-workflows/.github/workflows/gha-audit.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
     permissions:
       actions: read
       contents: read
 
   dependency-review:
-    uses: furedea/reusable-workflows/.github/workflows/dependency-review.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
+    uses: furedea/reusable-workflows/.github/workflows/dependency-review.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
     permissions:
       contents: read
 
   nix-check:
-    uses: furedea/reusable-workflows/.github/workflows/nix-check.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
+    uses: furedea/reusable-workflows/.github/workflows/nix-check.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
     permissions:
       contents: read
 
   claude-review:
-    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
+    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
     permissions:
       contents: read
       pull-requests: write
@@ -47,13 +42,13 @@ jobs:
       claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
   codex-review:
-    uses: furedea/reusable-workflows/.github/workflows/codex-review.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
+    uses: furedea/reusable-workflows/.github/workflows/codex-review.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
     permissions: {}
     secrets:
       codex_review_token: ${{ secrets.CODEX_REVIEW_TOKEN }}
 
   ast-grep:
-    uses: furedea/reusable-workflows/.github/workflows/ast-grep.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
+    uses: furedea/reusable-workflows/.github/workflows/ast-grep.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
     permissions:
       contents: read
       pull-requests: read
@@ -61,8 +56,7 @@ jobs:
   all-green:
     if: always()
     needs:
-      - nix-lint
-      - gha-lint
+      - gha-audit
       - dependency-review
       - nix-check
       - claude-review
